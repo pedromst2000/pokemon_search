@@ -1,6 +1,6 @@
 # pokemon_search
 Pokemon Search App
 
-Free Code Camp Project Developed for the `Javascript algorithms and data structures (Beta)` Certification.
+A web application that consumes a public Pokémon API to fetch and display data dynamically. Built to explore client-side data handling, asynchronous requests, and responsive UI development.
 
 Tools: HTML | CSS | Javascript
