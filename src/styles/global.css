@@ -1,0 +1,271 @@
+:root {
+  --color-primary: #cf1414;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-card: rgb(247 243 243);
+  --color-row: #f1e7e7;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Roboto, sans-serif;
+  background-color: var(--color-black);
+  color: var(--color-primary);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: column wrap;
+  padding: 1em;
+  gap: 10px;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: column wrap;
+  padding: 1.6em;
+  border-radius: 10px;
+  box-shadow: 0 0 20px 0 rgb(255 254 254 / 65.2%);
+  gap: 2em;
+  background-color: var(--color-white);
+}
+
+/* ------------------------------ Search form ------------------------------ */
+
+#search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--color-black);
+}
+
+.search-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+#search-form input {
+  width: 100%;
+  padding: 1em;
+  border-radius: 5px;
+  border: 1px solid var(--color-black);
+  transition: 0.5s ease-in-out;
+}
+
+#search-form input:focus {
+  background-color: var(--color-black);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+form label {
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+button {
+  padding: 0.5em;
+  border-radius: 5px;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.5s ease-in-out;
+}
+
+button:hover {
+  background-color: var(--color-black);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ------------------------------ Pokémon card ----------------------------- */
+
+.top-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 1em;
+  background-color: var(--color-card);
+  padding: 2em 4.4em;
+  border-radius: 10px;
+  color: var(--color-black);
+}
+
+.top-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.top-content > .first-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+#sprite-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+
+#sprite {
+  max-width: 100%;
+  height: auto;
+}
+
+#pokemon-name {
+  font-weight: 700;
+}
+
+.size {
+  font-size: 0.75em;
+}
+
+#types {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 400;
+  font-size: 0.7em;
+  gap: 2em;
+}
+
+#types > .type {
+  border-radius: 5px;
+  padding: 0.7em 1em;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.empty-text,
+.error-text {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.error-text {
+  color: var(--color-primary);
+}
+
+.loader {
+  display: block;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border: 5px solid #f3f3f3;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ------------------------------- Stats table ----------------------------- */
+
+.bottom-container {
+  padding-top: 1em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+th {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+  font-weight: 700;
+  padding: 0.5em;
+}
+
+td {
+  border: 1px solid var(--color-black);
+  padding: 0.5em;
+  text-align: center;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: var(--color-white);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-row);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 3s;
+  }
+}
+
+/* -------------------------------- Responsive ----------------------------- */
+
+/* Phones (up to 426px wide) */
+@media (width <= 426px) {
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .label-form-container,
+  input,
+  .empty-text,
+  .error-text {
+    font-size: 0.8em;
+  }
+
+  .bottom-container {
+    padding-top: 0.5em;
+    font-size: 0.8em;
+  }
+
+  .container {
+    padding: 0.5em;
+  }
+
+  #container {
+    padding: 1em;
+  }
+
+  .top-container {
+    padding: 1em 2em;
+  }
+}
+
+/* Medium and large phones get some room above the title */
+@media (width > 320px) and (width <= 426px) {
+  .container {
+    margin-top: 2em;
+  }
+}

@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+# Formatting, linting, tests and production build. Render deploys a push to master only
+# once these checks pass (render.yaml: autoDeployTrigger: checksPass)
+
+# The checks only read the code: the job token cannot push, comment or change settings
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          # The token is not kept in .git/config, where later steps (npm scripts) could read it
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: |
+          if ! npm ci; then
+            echo "::error::Failed to install dependencies. Run 'npm install' locally and commit package-lock.json."
+            exit 1
+          fi
+
+      - name: Check code formatting (Prettier)
+        run: |
+          if ! npm run prettier-check; then
+            echo "::error::Formatting issues found. Run 'npm run prettier' locally and commit."
+            exit 1
+          fi
+
+      - name: Lint TypeScript / TSX (ESLint)
+        run: |
+          if ! npm run lint; then
+            echo "::error::ESLint issues found. Run 'npm run lint:fix' locally to auto-fix, then commit."
+            exit 1
+          fi
+
+      - name: Lint HTML
+        run: |
+          if ! npm run lint:html; then
+            echo "::error::HTML validation issues found. Fix the HTML files manually and commit."
+            exit 1
+          fi
+
+      - name: Lint Markdown
+        run: |
+          if ! npm run lint:md; then
+            echo "::error::Markdown issues found. Run 'npm run lint:md:fix' locally to auto-fix, then commit."
+            exit 1
+          fi
+
+      - name: Lint CSS (Stylelint)
+        run: |
+          if ! npm run lint:css; then
+            echo "::error::CSS issues found. Run 'npm run lint:css:fix' locally to auto-fix, then commit."
+            exit 1
+          fi
+
+      - name: Lint YAML
+        run: |
+          if ! npm run lint:yaml; then
+            echo "::error::YAML issues found. Fix the YAML files manually and commit."
+            exit 1
+          fi
+
+      - name: Run UI tests (Vitest)
+        run: |
+          if ! npm test; then
+            echo "::error::UI tests failed. Run 'npm test' locally, fix the failures and commit."
+            exit 1
+          fi
+
+      # `tsc -b` type-checks the whole project (broken imports, type errors), then Vite bundles
+      - name: Build project (tsc + Vite)
+        run: |
+          if ! npm run build; then
+            echo "::error::Build failed. Fix TypeScript errors or broken imports locally ('npm run build') and commit."
+            exit 1
+          fi

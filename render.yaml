@@ -1,0 +1,55 @@
+# Render Blueprint (static site) - https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: pokemon-search
+    runtime: static
+    branch: master
+    # Every push to master is deployed automatically, once the GitHub checks
+    # (.github/workflows/ci.yml) pass - a failing commit never reaches production
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    # Node.js version: read from .nvmrc
+    headers:
+      # Everything in /assets has a content hash in its name: it never changes
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      # Only this site's own files run; data comes from PokéAPI and images
+      # from the PokéAPI sprites repository on GitHub
+      - path: /*
+        name: Content-Security-Policy
+        value: >-
+          default-src 'self';
+          script-src 'self';
+          style-src 'self';
+          img-src 'self' https://raw.githubusercontent.com;
+          connect-src 'self' https://pokeapi.co;
+          object-src 'none';
+          base-uri 'self';
+          form-action 'none';
+          frame-ancestors 'none';
+          upgrade-insecure-requests
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      # Single page: any other path shows the app
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,66 @@
+{
+  "id": 487,
+  "name": "giratina-altered",
+  "height": 45,
+  "weight": 7500,
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/487.png",
+    "other": {
+      "official-artwork": {
+        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/487.png"
+      }
+    }
+  },
+  "stats": [
+    {
+      "base_stat": 150,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 100,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 120,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 100,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 120,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 90,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "ghost"
+      }
+    },
+    {
+      "slot": 2,
+      "type": {
+        "name": "dragon"
+      }
+    }
+  ]
+}

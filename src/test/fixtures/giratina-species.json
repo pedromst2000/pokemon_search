@@ -1,0 +1,20 @@
+{
+  "id": 487,
+  "name": "giratina",
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "giratina-altered",
+        "url": "https://pokeapi.co/api/v2/pokemon/487/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "giratina-origin",
+        "url": "https://pokeapi.co/api/v2/pokemon/10007/"
+      }
+    }
+  ]
+}
